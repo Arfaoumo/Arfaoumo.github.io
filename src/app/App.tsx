@@ -19,6 +19,7 @@ import { useSpatialCamera } from "../hooks/useSpatialCamera";
 import { parseHash, positions } from "../hooks/spatial";
 import { Home, Profile, Stack, Work, Journey, Contact } from "../zones/Zones";
 import ProjectDetail from "../components/ProjectDetail";
+import Welcome from "../components/Welcome";
 function stored(key: string) {
   try {
     return localStorage.getItem(key);
@@ -45,8 +46,11 @@ export default function App() {
   const { travel, stop } = spatial;
   const [lang, setLang] = useState<Language>(() => {
     const v = stored("portfolio-language");
-    return v === "fr" || v === "it" ? v : "en";
+    return v === "en" || v === "it" ? v : "fr";
   });
+  const [welcome, setWelcome] = useState(
+    () => !location.hash && stored("portfolio-welcome") !== "seen",
+  );
   const [theme, setTheme] = useState<"day" | "night">(() =>
     document.documentElement.dataset.theme === "night" ? "night" : "day",
   );
@@ -77,6 +81,7 @@ export default function App() {
     const changed = () => {
       const route = parseHash(location.hash);
       const next = projects.find((p) => p.id === route.project);
+      if (next) setWelcome(false);
       if (
         selectedRef.current &&
         !next &&
@@ -118,6 +123,7 @@ export default function App() {
     openedHere.current = true;
     selectedRef.current = p;
     setProject(p);
+    if (location.hash !== "#work") history.replaceState(null, "", "#work");
     history.pushState(null, "", `#work/${p.id}`);
   };
   const close = () => {
@@ -137,8 +143,20 @@ export default function App() {
       );
     }
   };
+  const finishWelcome = (goToWork = false) => {
+    persist("portfolio-welcome", "seen");
+    setWelcome(false);
+    if (goToWork) {
+      navigate("work");
+      requestAnimationFrame(() =>
+        document
+          .querySelector<HTMLElement>('.navigation a[href="#work"]')
+          ?.focus(),
+      );
+    }
+  };
   const content = {
-    home: <Home lang={lang} />,
+    home: <Home lang={lang} navigate={navigate} />,
     profile: <Profile lang={lang} />,
     stack: <Stack lang={lang} />,
     work: <Work lang={lang} open={open} activeIndex={spatial.workIndex} />,
@@ -198,9 +216,17 @@ export default function App() {
             <span className="theme-mark" aria-hidden="true" />
             {copy[theme][lang]}
           </button>
-          <a className="global-cv" href={contact.cv} download>
+          <a className="global-cv" href={contact.cv} download={contact.cvName}>
             CV
           </a>
+          <button
+            className="guide-control"
+            onClick={() => setWelcome(true)}
+            aria-label={copy.guide[lang]}
+            title={copy.guide[lang]}
+          >
+            ?
+          </button>
         </div>
       </header>
       <main
@@ -295,6 +321,9 @@ export default function App() {
           </a>
         ))}
       </nav>
+      {welcome && !project && (
+        <Welcome lang={lang} setLang={setLang} dismiss={finishWelcome} />
+      )}
       {project && (
         <ProjectDetail
           key={project.id}

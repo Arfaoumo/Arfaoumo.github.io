@@ -8,10 +8,14 @@ import {
   technologies,
   type Language,
   type Project,
+  type ZoneId,
 } from "../data/content";
 import { ProjectImage } from "../components/ProjectDetail";
 type Props = { lang: Language };
-export function Home({ lang }: Props) {
+export function Home({
+  lang,
+  navigate,
+}: Props & { navigate: (zone: ZoneId) => void }) {
   return (
     <div className="home-layout">
       <div className="home-color" aria-hidden="true" />
@@ -21,12 +25,18 @@ export function Home({ lang }: Props) {
           ARFAOUI<span className="name-dot">.</span>
         </span>
       </h1>
-      <p className="home-slogan">{copy.profileTitle[lang]}</p>
-      <p className="home-study">
-        BUT Informatique
-        <br />
-        IUT Annecy
-      </p>
+      <p className="home-slogan">{copy.discipline[lang]}</p>
+      <p className="home-study">{copy.availability[lang]}</p>
+      <a
+        className="home-action"
+        href="#work"
+        onClick={(event) => {
+          event.preventDefault();
+          navigate("work");
+        }}
+      >
+        {copy.viewWork[lang]} <span aria-hidden="true">↗</span>
+      </a>
     </div>
   );
 }
@@ -113,6 +123,16 @@ export function Journey({ lang }: Props) {
               <h3>{e.title[lang]}</h3>
               <p className="event-place">{e.place[lang]}</p>
               <p className="event-text">{e.text[lang]}</p>
+              {e.link && (
+                <a
+                  className="event-link"
+                  href={e.link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {e.link.label[lang]}
+                </a>
+              )}
             </div>
           </li>
         ))}
@@ -136,7 +156,7 @@ export function Contact({ lang }: Props) {
           <a href={contact.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
-          <a href={contact.cv} download>
+          <a href={contact.cv} download={contact.cvName}>
             CV
           </a>
         </div>
@@ -187,9 +207,7 @@ export function Work({
                 <h2>Lumora</h2>
                 <p className="voice-line">{copy.voice[lang]}</p>
                 <p className="project-summary">{p.summary[lang]}</p>
-                <span className="project-stack">
-                  React / Node.js / SQL / Capacitor / Tauri
-                </span>
+                <span className="project-stack">{p.stack.join(" / ")}</span>
               </>
             )}
             {p.composition === "iot" && (
@@ -228,9 +246,13 @@ export function Work({
             )}
             {p.composition === "software" && (
               <>
-                <h2>{p.title}</h2>
+                <div className="bioma-heading">
+                  <p className="eyebrow">{p.context[lang]}</p>
+                  <h2>{p.title}</h2>
+                  <p className="bioma-summary">{p.summary[lang]}</p>
+                  <p className="bioma-stack">{p.stack.join(" / ")}</p>
+                </div>
                 <ProjectImage project={p} lang={lang} />
-                <p>{p.summary[lang]}</p>
               </>
             )}
             <span className="project-read">

@@ -28,6 +28,34 @@ export const copy = {
     "Mohamed Arfaoui Portfolio",
     "Portfolio di Mohamed Arfaoui",
   ),
+  welcomeTitle: l(
+    "Bienvenue dans mon portfolio",
+    "Welcome to my portfolio",
+    "Benvenuto nel mio portfolio",
+  ),
+  welcomeIntro: l(
+    "Je suis en BUT Informatique à Annecy. Voici les applications sur lesquelles j’ai travaillé et mon parcours.",
+    "I’m a computer science student in Annecy. Here are the applications I’ve worked on and a bit about me.",
+    "Studio informatica ad Annecy. Qui trovi le applicazioni a cui ho lavorato e il mio percorso.",
+  ),
+  welcomeMenu: l(
+    "Le menu en bas donne accès à toutes les rubriques.",
+    "The menu at the bottom takes you to any section.",
+    "Dal menu in basso puoi raggiungere ogni sezione.",
+  ),
+  welcomeDrag: l(
+    "Tu peux aussi faire glisser la page pour te déplacer.",
+    "You can also drag the page to move around.",
+    "Puoi anche trascinare la pagina per spostarti.",
+  ),
+  viewWork: l("Voir mes projets", "See my projects", "Vedi i miei progetti"),
+  skipWelcome: l("Passer", "Skip", "Salta"),
+  guide: l("Guide de navigation", "Navigation guide", "Guida alla navigazione"),
+  availability: l(
+    "BUT Informatique, IUT d’Annecy · Stage dès mi-janvier 2027",
+    "Computer science, IUT Annecy · Available from mid-January 2027",
+    "Informatica, IUT di Annecy · Disponibile da metà gennaio 2027",
+  ),
   discipline: l(
     "conception &\ndéveloppement logiciel",
     "software design\n& development",
@@ -43,11 +71,7 @@ export const copy = {
     "From web applications to business software.",
     "Dalle applicazioni web al software gestionale.",
   ),
-  hint: l(
-    "Glisser pour explorer, Défiler pour zoomer",
-    "Drag to explore, Scroll to zoom",
-    "Trascina per esplorare, Usa la rotella per lo zoom",
-  ),
+  hint: l("Glisser pour explorer", "Drag to explore", "Trascina per esplorare"),
   touchHint: l(
     "Glisser pour explorer, Pincer pour zoomer",
     "Drag to explore, Pinch to zoom",
@@ -70,9 +94,9 @@ export const copy = {
     "Studio al terzo anno del BUT Informatique all’IUT di Annecy. Sviluppo applicazioni web, software e strumenti gestionali.",
   ),
   profileBody: l(
-    "Je travaille sur les interfaces, le serveur et les bases de données. Mes projets utilisent notamment C#/.NET, React et Vue.js.",
-    "I work on interfaces, server code and databases. My projects use C#/.NET, React and Vue.js, among other technologies.",
-    "Mi occupo delle interfacce, del codice server e dei database. Nei miei progetti uso, tra gli altri, C#/.NET, React e Vue.js.",
+    "Je cherche un stage conventionné en développement web ou back-end, d’au moins trois mois à partir de mi-janvier 2027, à Annecy ou dans les environs.",
+    "I’m looking for a web or back-end development internship of at least three months, starting in mid-January 2027 in or around Annecy.",
+    "Cerco un tirocinio di almeno tre mesi nello sviluppo web o back-end, da metà gennaio 2027 ad Annecy o nei dintorni.",
   ),
   education: l("Formation", "Education", "Formazione"),
   course: l(
@@ -102,9 +126,9 @@ export const copy = {
   firstSuffix: l("er", "st", "°"),
   open: l("Lire le projet", "View project", "Scopri il progetto"),
   professional: l(
-    "Stage full-stack",
-    "Full-stack internship",
-    "Tirocinio full-stack",
+    "Stage en développement back-end",
+    "Back-end development internship",
+    "Tirocinio nello sviluppo back-end",
   ),
   voice: l(
     "La voix\ncomme interface.",
@@ -187,6 +211,7 @@ export const contact = {
   github: "https://github.com/Arfaoumo",
   linkedin: "https://www.linkedin.com/in/mohamed-y-arfaoui",
   cv: "/assets/CV_Mohamed_Arfaoui.pdf",
+  cvName: "Mohamed_Yassin_Arfaoui_CV_Stage.pdf",
 };
 export interface Project {
   id: string;
@@ -215,9 +240,9 @@ export const projects: Project[] = [
     year: "2026",
     composition: "designet",
     context: l(
-      "Stage full-stack, Designet Web Agency, avril–juin 2026",
-      "Full-stack internship, Designet Web Agency, April–June 2026",
-      "Tirocinio full-stack, Designet Web Agency, aprile–giugno 2026",
+      "Stage en développement back-end chez Designet Web Agency, d’avril à juin 2026.",
+      "Back-end development internship at Designet Web Agency from April to June 2026.",
+      "Tirocinio nello sviluppo back-end presso Designet Web Agency da aprile a giugno 2026.",
     ),
     summary: l(
       "Un outil métier pour relier ventes, achats, stocks, clients et fournisseurs.",
@@ -225,30 +250,87 @@ export const projects: Project[] = [
       "Un gestionale che collega vendite, acquisti, inventario, clienti e fornitori.",
     ),
     implementation: l(
-      "L’ERP repose sur une architecture MERN : React pour les interfaces, Node.js et Express pour le serveur, MongoDB pour les données. Le contrôle d’accès par rôles organise les permissions ; les tableaux de bord permettent de consulter les données métier.",
-      "The ERP uses a MERN architecture: React interfaces, a Node.js and Express server, and MongoDB for data. Role-based access controls permissions; dashboards make business data accessible.",
-      "L’ERP adotta un’architettura MERN: interfacce React, server Node.js ed Express e dati in MongoDB. Il controllo degli accessi per ruoli gestisce i permessi; le dashboard consentono di consultare i dati aziendali.",
+      "L’interface React utilise une API Express. Les équipes peuvent suivre les ventes et les achats, consulter les paiements et retrouver l’état des stocks au même endroit.",
+      "The React interface uses an Express API. Staff can track sales and purchases, look up payments and check stock levels in one place.",
+      "L’interfaccia React usa un’API Express. Il personale può seguire vendite e acquisti, consultare i pagamenti e controllare le scorte da un unico posto.",
     ),
     role: l(
-      "Développement full-stack, conception d’API REST, authentification JWT et génération de rapports automatisés.",
-      "Full-stack development, REST API design, JWT authentication and automated reporting.",
-      "Sviluppo full-stack, progettazione di API REST, autenticazione JWT e report automatizzati.",
+      "J’ai développé l’ensemble du back-end et conçu la base MongoDB. J’ai créé les API REST, mis en place l’authentification JWT et les droits par rôle, puis écrit des tests d’intégration avec Jest et Supertest.",
+      "I built the back end and designed the MongoDB database. I wrote the REST APIs, implemented JWT authentication and role permissions, and added integration tests in Jest and Supertest.",
+      "Ho sviluppato il back-end e progettato il database MongoDB. Ho realizzato le API REST, l’autenticazione JWT e i permessi per ruolo, e scritto test di integrazione con Jest e Supertest.",
     ),
     result: l(
-      "L’ERP a été déployé.",
-      "The ERP has been deployed.",
-      "L’ERP è stato messo online.",
+      "La capture montre le tableau de bord de la version locale, avec des commandes, des livraisons et des factures fictives.",
+      "The screenshot shows the local dashboard with fictional orders, deliveries and invoices.",
+      "La schermata mostra il pannello della versione locale con ordini, consegne e fatture fittizi.",
     ),
-    stack: ["React", "Node.js", "Express", "MongoDB", "JavaScript"],
+    stack: ["Node.js", "Express", "MongoDB", "Jest", "Supertest", "React"],
     image: "erp",
     alt: l(
-      "Écran de connexion de Designet ERP",
-      "Designet ERP sign-in screen",
-      "Schermata di accesso a Designet ERP",
+      "Tableau de bord Designet ERP avec des données fictives de ventes, de livraisons et de stock",
+      "Designet ERP dashboard with synthetic sales, delivery, and stock data",
+      "Pannello Designet ERP con dati fittizi su vendite, consegne e scorte",
     ),
     links: [
-      { label: copy.frontend, url: "https://github.com/Arfaoumo/ERP_Frontend" },
-      { label: copy.backend, url: "https://github.com/Arfaoumo/ERP_Backend" },
+      {
+        label: copy.backend,
+        url: "https://github.com/Arfaoumo/ERP_Backend/tree/demo-locale",
+      },
+      {
+        label: copy.frontend,
+        url: "https://github.com/Arfaoumo/ERP_Frontend/tree/demo-locale",
+      },
+      {
+        label: l(
+          "Tests d’intégration",
+          "Integration tests",
+          "Test di integrazione",
+        ),
+        url: "https://github.com/Arfaoumo/ERP_Backend/blob/master/test/api.test.js",
+      },
+    ],
+  },
+  {
+    id: "bioma",
+    title: "Bioma",
+    status: "ready",
+    composition: "software",
+    context: l(
+      "Projet universitaire en équipe",
+      "University team project",
+      "Progetto universitario di gruppo",
+    ),
+    summary: l(
+      "Explorer des espèces réelles et leurs zones d’observation sur un globe.",
+      "Explore real species and their observation sites on a globe.",
+      "Esplorare specie reali e i loro luoghi di osservazione su un globo.",
+    ),
+    implementation: l(
+      "L’interface Blazor communique avec une API ASP.NET Core. Un service Python prépare les données de biodiversité utilisées dans la collection et sur le globe.",
+      "The Blazor interface talks to an ASP.NET Core API. A Python service prepares the biodiversity data used in the collection and on the globe.",
+      "L’interfaccia Blazor comunica con un’API ASP.NET Core. Un servizio Python prepara i dati sulla biodiversità usati nella collezione e sul globo.",
+    ),
+    role: l(
+      "Je travaille sur le back-end en C#, la base PostgreSQL et les API utilisées par l’interface Blazor pour consulter et mettre à jour les données.",
+      "I work on the C# back end, the PostgreSQL database and the APIs that the Blazor interface uses to read and update data.",
+      "Lavoro sul back-end in C#, sul database PostgreSQL e sulle API che l’interfaccia Blazor usa per leggere e aggiornare i dati.",
+    ),
+    stack: ["C#", "ASP.NET Core", "Blazor", "Python", "PostgreSQL"],
+    image: "bioma",
+    alt: l(
+      "Écran du refuge de Bioma avec les cartes et la collection d’espèces",
+      "Bioma’s refuge screen with cards and its species collection",
+      "Schermata del rifugio di Bioma con le carte e la collezione di specie",
+    ),
+    links: [
+      {
+        label: l(
+          "Dépôt du projet",
+          "Project repository",
+          "Repository del progetto",
+        ),
+        url: "https://github.com/IanBoultchynski/Bioma",
+      },
     ],
   },
   {
@@ -258,62 +340,25 @@ export const projects: Project[] = [
     composition: "lumora",
     context: copy.ongoing,
     summary: l(
-      "Une aventure narrative où la voix devient le principal moyen d’interaction.",
-      "A narrative adventure with voice as its main way of interacting.",
-      "Un’avventura narrativa in cui la voce è il principale mezzo di interazione.",
+      "Un jeu d’aventure à plusieurs sur un seul appareil. À son tour, chaque joueur dicte ou saisit son action.",
+      "A multiplayer adventure on one device. On each turn, a player speaks or types their action.",
+      "Un’avventura per più giocatori su un solo dispositivo. A ogni turno, chi gioca detta o scrive la propria azione.",
     ),
     implementation: l(
-      "L’application utilise React, Node.js et SQL. L’API Gemini sert à la narration. Capacitor et Tauri permettent de proposer l’application sur plusieurs plateformes.",
-      "The application uses React, Node.js and SQL. The Gemini API handles narration. Capacitor and Tauri let the application run on multiple platforms.",
-      "L’applicazione usa React, Node.js e SQL. L’API Gemini gestisce la narrazione. Capacitor e Tauri permettono di usare l’applicazione su più piattaforme.",
+      "Le joueur peut relire sa transcription avant de l’envoyer. Le serveur utilise Gemini pour raconter la suite, puis renvoie à l’interface l’état de la partie, dont la santé, l’inventaire et l’ordre des tours.",
+      "Players can review the transcript before sending it. The server uses Gemini to continue the story, then returns the game state, including health, inventory and turn order.",
+      "Chi gioca può rileggere la trascrizione prima di inviarla. Il server usa Gemini per continuare il racconto e restituisce lo stato della partita, con salute, inventario e ordine dei turni.",
     ),
-    stack: ["React", "Node.js", "SQL", "Capacitor", "Tauri", "JavaScript"],
+    role: l(
+      "Je développe le jeu en équipe. Je travaille sur l’interface React, le serveur Express, la sauvegarde des parties dans Supabase et l’intégration des commandes vocales.",
+      "I build the game as part of a team. I work on the React interface, the Express server, game saves in Supabase and voice input.",
+      "Sviluppo il gioco in gruppo. Lavoro sull’interfaccia React, sul server Express, sui salvataggi in Supabase e sui comandi vocali.",
+    ),
+    stack: ["React", "Node.js", "Express", "Supabase", "Capacitor", "Tauri"],
     links: [
       {
         label: copy.showcase,
         url: "https://github.com/Arfaoumo/Lumora-Showcase",
-      },
-    ],
-  },
-  {
-    id: "iot",
-    title: "IoT Laser Target",
-    status: "ready",
-    year: "2023–2024",
-    composition: "iot",
-    context: copy.olympiad,
-    summary: l(
-      "Relier une cible laser de biathlon à une interface web pour suivre les performances en temps réel.",
-      "Connecting a biathlon laser target to a web interface for real-time performance tracking.",
-      "Collegare un bersaglio laser da biathlon a un’interfaccia web per seguire le prestazioni in tempo reale.",
-    ),
-    implementation: l(
-      "Le système relie matériel physique, traitement des données et interface web. Le projet utilise PHP, Python, JSON et SQL.",
-      "The system connects physical hardware, data processing and a web interface. The project uses PHP, Python, JSON and SQL.",
-      "Il sistema collega hardware fisico, elaborazione dei dati e interfaccia web. Il progetto usa PHP, Python, JSON e SQL.",
-    ),
-    role: l(
-      "Traitement backend, conception de la base SQL, suivi des performances et traitement des données en temps réel.",
-      "Backend processing, SQL database design, performance logs and real-time data processing.",
-      "Elaborazione backend, progettazione del database SQL, registri delle prestazioni ed elaborazione dei dati in tempo reale.",
-    ),
-    result: l(
-      "1er au concours régional des Olympiades de Sciences de l’Ingénieur ; 26e à Paris.",
-      "1st in the regional Engineering Olympiad; 26th in Paris.",
-      "1° al concorso regionale delle Olimpiadi di ingegneria; 26° a Parigi.",
-    ),
-    stack: ["PHP", "Python", "SQL"],
-    image: "olympiad",
-    alt: l(
-      "Remise du premier prix régional des Olympiades, équipe du lycée Louis Lachenal sur scène",
-      "Louis Lachenal team on stage receiving the regional first prize",
-      "La squadra del liceo Louis Lachenal sul palco riceve il primo premio regionale",
-    ),
-    video: "/assets/simo.mp4",
-    links: [
-      {
-        label: copy.article,
-        url: "https://www.lycee-louis-lachenal.fr/fr/olympiades-des-sciences-de-lingenieur-2024-concours-academique-des-eleves-de-sti2d-du-lycee",
       },
     ],
   },
@@ -328,26 +373,30 @@ export const projects: Project[] = [
       "Progetto universitario, applicazione web",
     ),
     summary: l(
-      "Recréer le site d’un fabricant de vélos, puis le reprendre avec Vue.js.",
-      "Recreating a bicycle manufacturer’s website, then rebuilding it with Vue.js.",
-      "Ricreare il sito di un produttore di biciclette, poi rifarlo con Vue.js.",
+      "Une boutique de vélos et d’accessoires réalisée en équipe en BUT Informatique.",
+      "A bicycle and accessories shop built as a computer science team project.",
+      "Un negozio di biciclette e accessori realizzato in gruppo durante gli studi di informatica.",
     ),
     implementation: l(
-      "La première version est construite avec PHP et SQL. L’application a ensuite été modernisée avec Vue.js.",
-      "The first version was built with PHP and SQL. The application was then modernised with Vue.js.",
-      "La prima versione è stata realizzata con PHP e SQL. L’applicazione è stata poi modernizzata con Vue.js.",
+      "La première version utilise Laravel et PostgreSQL. La version Vue.js permet de parcourir les gammes, de filtrer les articles et d’ouvrir les fiches produit. La capture montre le catalogue local et ses articles d’exemple.",
+      "The first version uses Laravel and PostgreSQL. In the Vue.js version, visitors can browse ranges, filter items and open product pages. The screenshot shows the local catalogue with sample products.",
+      "La prima versione usa Laravel e PostgreSQL. Con Vue.js si possono esplorare le gamme, filtrare gli articoli e aprire le schede prodotto. La schermata mostra il catalogo locale con prodotti di esempio.",
     ),
-    stack: ["Vue.js", "PHP", "SQL", "JavaScript"],
+    stack: ["Vue.js", "Laravel", "PHP", "PostgreSQL", "JavaScript"],
     image: "cube",
     alt: l(
-      "Page d’accueil CubeBike avec catalogue de vélos",
-      "CubeBike homepage and bicycle catalogue",
-      "Homepage CubeBike con catalogo di biciclette",
+      "Catalogue CubeBike en Vue.js, avec les filtres et trois vélos de démonstration",
+      "CubeBike Vue.js catalogue showing filters and three sample bikes",
+      "Catalogo CubeBike in Vue.js con filtri e tre biciclette di esempio",
     ),
     links: [
       {
-        label: copy.website,
-        url: "https://cube-app-project-perso.vercel.app/",
+        label: l("Version Vue.js", "Vue.js version", "Versione Vue.js"),
+        url: "https://github.com/VicDD1/cube-app/tree/corrections-cubebike",
+      },
+      {
+        label: l("Version Laravel", "Laravel version", "Versione Laravel"),
+        url: "https://github.com/Maelbs/s335-cube/tree/corrections-cubebike",
       },
     ],
   },
@@ -380,10 +429,18 @@ export const experiences = [
       "1° regionale, 26° a Parigi",
     ),
     text: l(
-      "Participation aux Olympiades de Sciences de l’Ingénieur.",
-      "Participation in the French Engineering Olympiad.",
-      "Partecipazione alle Olimpiadi francesi di ingegneria.",
+      "J’ai développé la partie serveur en PHP et structuré les données en JSON pour un prototype de suivi des séances de biathlon.",
+      "I wrote the PHP back end and structured the JSON data for a prototype that tracks biathlon sessions.",
+      "Ho sviluppato il back-end in PHP e strutturato i dati in JSON per un prototipo di monitoraggio delle sessioni di biathlon.",
     ),
+    link: {
+      label: l(
+        "Dépôt App biathlon",
+        "App biathlon repository",
+        "Repository App biathlon",
+      ),
+      url: "https://github.com/Arfaoumo/App-biathlon",
+    },
   },
   {
     year: "2024-2027",
@@ -401,26 +458,22 @@ export const experiences = [
   },
   {
     year: "2026",
-    title: l(
-      "Stage full-stack",
-      "Full-stack internship",
-      "Tirocinio full-stack",
-    ),
+    title: copy.professional,
     place: l(
       "Designet Web Agency, avril–juin",
       "Designet Web Agency, April–June",
       "Designet Web Agency, aprile–giugno",
     ),
     text: l(
-      "Expérience professionnelle en développement d’applications métier.",
-      "Professional experience developing business applications.",
-      "Esperienza professionale nello sviluppo di applicazioni gestionali.",
+      "Développement du back-end d’un ERP, de la base MongoDB aux API REST et à leurs tests d’intégration.",
+      "Built the back end of an ERP, from the MongoDB database to the REST APIs and integration tests.",
+      "Sviluppo del back-end di un gestionale, dal database MongoDB alle API REST e ai test di integrazione.",
     ),
   },
 ];
 export const technologies = [
   "C#",
-  ".NET",
+  "ASP.NET Core",
   "React",
   "Vue.js",
   "JavaScript",
@@ -432,21 +485,17 @@ export const technologies = [
   "SQL",
   "MongoDB",
   "Git",
-  "Azure",
+  "Blazor",
   "Capacitor",
   "Tauri",
 ];
 export const skills = [
   {
-    title: l(
-      "Architecture et interfaces",
-      "Architecture and interfaces",
-      "Architettura e interfacce",
-    ),
+    title: l("Interfaces web", "Web interfaces", "Interfacce web"),
     text: l(
-      "Full-stack, interfaces React / Vue.js",
-      "Full-stack, React / Vue.js interfaces",
-      "Full-stack, interfacce React / Vue.js",
+      "Blazor, React et Vue.js",
+      "Blazor, React and Vue.js",
+      "Blazor, React e Vue.js",
     ),
   },
   {
@@ -458,15 +507,11 @@ export const skills = [
     ),
   },
   {
-    title: l(
-      "Données et traitement",
-      "Data processing",
-      "Elaborazione dei dati",
-    ),
+    title: l("Bases et validation", "Databases and testing", "Database e test"),
     text: l(
-      "SQL / MongoDB, traitement en temps réel",
-      "SQL / MongoDB, real-time processing",
-      "SQL / MongoDB, elaborazione in tempo reale",
+      "PostgreSQL, MongoDB, tests avec Jest et Supertest",
+      "PostgreSQL, MongoDB, tests with Jest and Supertest",
+      "PostgreSQL, MongoDB, test con Jest e Supertest",
     ),
   },
 ];

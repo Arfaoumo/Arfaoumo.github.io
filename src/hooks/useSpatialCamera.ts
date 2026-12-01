@@ -194,14 +194,6 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
       if (area.hasPointerCapture(e.pointerId))
         area.releasePointerCapture(e.pointerId);
     };
-    const wheel = (e: WheelEvent) => {
-      e.preventDefault();
-      zoom(
-        Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.035 : 0.0015)),
-        e.clientX,
-        e.clientY,
-      );
-    };
     const click = (e: MouseEvent) => {
       if (suppressClick.current) {
         e.preventDefault();
@@ -223,7 +215,6 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
     area.addEventListener("pointermove", move);
     area.addEventListener("pointerup", up);
     area.addEventListener("pointercancel", up);
-    area.addEventListener("wheel", wheel, { passive: false });
     area.addEventListener("click", click, true);
     window.addEventListener("resize", resize);
     return () => {
@@ -233,7 +224,6 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
       area.removeEventListener("pointermove", move);
       area.removeEventListener("pointerup", up);
       area.removeEventListener("pointercancel", up);
-      area.removeEventListener("wheel", wheel);
       area.removeEventListener("click", click, true);
       window.removeEventListener("resize", resize);
     };

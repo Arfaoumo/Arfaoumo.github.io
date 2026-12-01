@@ -24,6 +24,113 @@
   --accent: #f18468;
   color-scheme: dark;
 }
+.guide-control {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.guide-control:hover {
+  color: var(--accent);
+}
+.welcome {
+  width: min(590px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: clamp(20px, 5vw, 42px);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--red);
+}
+.welcome::backdrop {
+  background: rgb(20 18 15 / 52%);
+  backdrop-filter: blur(3px);
+}
+.welcome-header,
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.welcome-header {
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(18px, 4vw, 28px);
+}
+.welcome h2 {
+  font: clamp(38px, 7vw, 62px) / 0.96 var(--serif);
+  text-wrap: balance;
+}
+.welcome-intro {
+  margin: 14px 0 20px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.welcome-hints {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.welcome-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 15px;
+}
+.welcome-hint span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: #171714;
+  background: var(--yellow);
+}
+.welcome-hint + .welcome-hint span {
+  background: #dce5ca;
+}
+.welcome-actions {
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+.welcome-actions button,
+.home-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-weight: 600;
+}
+.welcome-primary,
+.home-action {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+}
+.welcome-actions button:hover,
+.home-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-action {
+  align-self: flex-start;
+  margin: 12px 0 0 16cqw;
+}
+@media (max-width: 639px) {
+  .welcome-hints {
+    grid-template-columns: 1fr;
+  }
+  .home-action {
+    margin-left: 8cqw;
+  }
+}
 * {
   box-sizing: border-box;
 }
@@ -617,6 +724,48 @@ img {
   width: 100%;
   border: 1px solid #b9b1a3;
 }
+.project-software {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-content: center;
+  align-items: center;
+  gap: 3cqw;
+  padding: 4cqh 4cqw 10cqh;
+  background: #dce5ca;
+  color: #233820;
+}
+.bioma-heading {
+  display: grid;
+  gap: 2cqh;
+}
+.project-software h2 {
+  font-size: min(12cqw, 25cqh);
+}
+.bioma-summary {
+  max-width: 28ch;
+  font: clamp(18px, min(3.4cqw, 7cqh), 42px) / 1.05 var(--serif);
+}
+.bioma-stack {
+  font-size: clamp(12px, 1.5cqw, 17px);
+}
+.project-software img {
+  width: 100%;
+  max-height: 65cqh;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 639px) {
+  .project-software {
+    grid-template-columns: 1fr;
+    gap: 3cqh;
+    padding: 4cqh 5cqw 11cqh;
+  }
+  .project-software h2 {
+    font-size: min(19cqw, 17cqh);
+  }
+  .project-software img {
+    max-height: 39cqh;
+  }
+}
 .project-lumora {
   background: var(--blue);
   color: #f2ecdf;
@@ -799,6 +948,13 @@ img {
 .event-text {
   font-size: 14px;
   line-height: 1.4;
+}
+.event-link {
+  display: inline-block;
+  margin-top: 5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 /* CONTACT: one painted surface and direct links. */
 .contact-layout {
