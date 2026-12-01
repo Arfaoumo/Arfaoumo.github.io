@@ -8,7 +8,7 @@ export default function Welcome({
 }: {
   lang: Language;
   setLang: (lang: Language) => void;
-  dismiss: (goToWork?: boolean) => void;
+  dismiss: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -23,7 +23,7 @@ export default function Welcome({
         previous.focus({ preventScroll: true });
       else
         document
-          .querySelector<HTMLElement>(".home-action")
+          .querySelector<HTMLElement>(".navigation a[aria-current]")
           ?.focus({ preventScroll: true });
     };
   }, []);
@@ -33,7 +33,6 @@ export default function Welcome({
       ref={dialog}
       className="welcome"
       aria-labelledby="welcome-title"
-      aria-describedby="welcome-intro"
       onCancel={(event) => {
         event.preventDefault();
         dismiss();
@@ -60,9 +59,6 @@ export default function Welcome({
         </div>
       </div>
       <h2 id="welcome-title">{copy.welcomeTitle[lang]}</h2>
-      <p id="welcome-intro" className="welcome-intro">
-        {copy.welcomeIntro[lang]}
-      </p>
       <div className="welcome-hints">
         <div className="welcome-hint">
           <span aria-hidden="true">↗</span>
@@ -74,15 +70,8 @@ export default function Welcome({
         </div>
       </div>
       <div className="welcome-actions">
-        <button
-          type="button"
-          className="welcome-primary"
-          onClick={() => dismiss(true)}
-        >
-          {copy.viewWork[lang]} <span aria-hidden="true">↗</span>
-        </button>
-        <button type="button" onClick={() => dismiss()}>
-          {copy.skipWelcome[lang]}
+        <button type="button" className="welcome-primary" onClick={dismiss}>
+          {copy.close[lang]}
         </button>
       </div>
     </dialog>

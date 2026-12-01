@@ -29,14 +29,19 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
   const tween = useRef<gsap.core.Tween | null>(null);
   const dragging = useRef(false);
   const suppressClick = useRef(false);
-  const [traveling, setTraveling] = useState(false);
+  const [route, setRoute] = useState<[ZoneId, ZoneId] | null>(null);
   const [workIndex, setWorkIndex] = useState(initialProject);
   const workIndexRef = useRef(initialProject);
   const render = useCallback(() => {
     const c = camera.current,
       a = layoutRef.current;
-    if (world.current)
-      world.current.style.transform = `translate(${a.centerX}px,${a.centerY}px) scale(${c.scale}) rotate(${c.rotation}deg) translate(${-c.x}px,${-c.y}px)`;
+    if (world.current) {
+      world.current.style.transform =
+        c.scale === 1 && c.rotation === 0 && !tween.current && !dragging.current
+          ? `translate(${Math.round(a.centerX - c.x - a.width / 2) + a.width / 2}px,${Math.round(a.centerY - c.y - a.height / 2) + a.height / 2}px)`
+          : `translate(${a.centerX}px,${a.centerY}px) scale(${c.scale}) rotate(${c.rotation}deg) translate(${-c.x}px,${-c.y}px)`;
+    }
+    if (tween.current) return;
     const n = nearestZone(c.x, c.y);
     const index = bound(
       Math.round((c.x - projectPosition(0, a.width).x) / projectStep(a.width)),
@@ -55,7 +60,7 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
   const stop = useCallback(() => {
     tween.current?.kill();
     tween.current = null;
-    setTraveling(false);
+    setRoute(null);
   }, []);
   const travel = useCallback(
     (zone: ZoneId, immediate = false, projectIndex = 0) => {
@@ -71,7 +76,7 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
         render();
         return;
       }
-      setTraveling(true);
+      setRoute([nearestRef.current, zone]);
       tween.current = gsap.to(camera.current, {
         ...target,
         duration: Math.min(
@@ -85,7 +90,11 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
         ),
         ease: "power3.inOut",
         onUpdate: render,
-        onComplete: () => setTraveling(false),
+        onComplete: () => {
+          tween.current = null;
+          render();
+          setRoute(null);
+        },
       });
     },
     [render, stop],
@@ -190,6 +199,7 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
       if (!points.size) {
         dragging.current = false;
         area.dataset.dragging = "false";
+        render();
       }
       if (area.hasPointerCapture(e.pointerId))
         area.releasePointerCapture(e.pointerId);
@@ -236,7 +246,7 @@ export function useSpatialCamera(initial: ZoneId, initialProject = 0) {
     nearest,
     travel,
     zoom,
-    traveling,
+    route,
     stop,
     render,
     workIndex,

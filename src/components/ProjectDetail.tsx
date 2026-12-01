@@ -20,7 +20,7 @@ export function ProjectImage({
       srcSet={
         project.image === "erp"
           ? undefined
-          : `/assets/${project.image}-480.webp 480w, /assets/${project.image}-960.webp 960w, /assets/${project.image}-1440.webp 1440w`
+          : `/assets/${project.image}-960.webp 960w, /assets/${project.image}-1440.webp 1440w`
       }
       sizes="(max-width:640px) 90vw, 70vw"
       alt={project.alt?.[lang] ?? project.title}

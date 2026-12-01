@@ -33,11 +33,6 @@ export const copy = {
     "Welcome to my portfolio",
     "Benvenuto nel mio portfolio",
   ),
-  welcomeIntro: l(
-    "Je suis en BUT Informatique à Annecy. Voici les applications sur lesquelles j’ai travaillé et mon parcours.",
-    "I’m a computer science student in Annecy. Here are the applications I’ve worked on and a bit about me.",
-    "Studio informatica ad Annecy. Qui trovi le applicazioni a cui ho lavorato e il mio percorso.",
-  ),
   welcomeMenu: l(
     "Le menu en bas donne accès à toutes les rubriques.",
     "The menu at the bottom takes you to any section.",
@@ -48,13 +43,11 @@ export const copy = {
     "You can also drag the page to move around.",
     "Puoi anche trascinare la pagina per spostarti.",
   ),
-  viewWork: l("Voir mes projets", "See my projects", "Vedi i miei progetti"),
-  skipWelcome: l("Passer", "Skip", "Salta"),
   guide: l("Guide de navigation", "Navigation guide", "Guida alla navigazione"),
   availability: l(
-    "BUT Informatique, IUT d’Annecy · Stage dès mi-janvier 2027",
-    "Computer science, IUT Annecy · Available from mid-January 2027",
-    "Informatica, IUT di Annecy · Disponibile da metà gennaio 2027",
+    "Stage dès mi-janvier 2027",
+    "Internship from mid-January 2027",
+    "Tirocinio da metà gennaio 2027",
   ),
   discipline: l(
     "conception &\ndéveloppement logiciel",
@@ -62,9 +55,9 @@ export const copy = {
     "progettazione &\nsviluppo software",
   ),
   study: l(
-    "BUT Informatique, IUT Annecy",
+    "BUT Informatique, IUT d’Annecy",
     "Computer science, IUT Annecy",
-    "Informatica, IUT Annecy",
+    "Informatica, IUT di Annecy",
   ),
   homeNote: l(
     "Des applications web aux outils métier.",
@@ -142,11 +135,6 @@ export const copy = {
     "Olympiades de Sciences de l’Ingénieur",
     "French Engineering Olympiad",
     "Olimpiadi francesi di ingegneria",
-  ),
-  evolution: l(
-    "Une application, deux étapes.",
-    "One application, two stages.",
-    "Un’applicazione, due fasi.",
   ),
   journeyTitle: l(
     "Études et\nexpériences.",
@@ -255,16 +243,16 @@ export const projects: Project[] = [
       "L’interfaccia React usa un’API Express. Il personale può seguire vendite e acquisti, consultare i pagamenti e controllare le scorte da un unico posto.",
     ),
     role: l(
-      "J’ai développé l’ensemble du back-end et conçu la base MongoDB. J’ai créé les API REST, mis en place l’authentification JWT et les droits par rôle, puis écrit des tests d’intégration avec Jest et Supertest.",
-      "I built the back end and designed the MongoDB database. I wrote the REST APIs, implemented JWT authentication and role permissions, and added integration tests in Jest and Supertest.",
-      "Ho sviluppato il back-end e progettato il database MongoDB. Ho realizzato le API REST, l’autenticazione JWT e i permessi per ruolo, e scritto test di integrazione con Jest e Supertest.",
+      "J’ai développé l’ensemble du back-end et conçu la base MongoDB. J’ai créé les API REST et mis en place l’authentification JWT et les droits par rôle.",
+      "I built the back end and designed the MongoDB database. I wrote the REST APIs and implemented JWT authentication and role permissions.",
+      "Ho sviluppato il back-end e progettato il database MongoDB. Ho realizzato le API REST, l’autenticazione JWT e i permessi per ruolo.",
     ),
     result: l(
       "La capture montre le tableau de bord de la version locale, avec des commandes, des livraisons et des factures fictives.",
       "The screenshot shows the local dashboard with fictional orders, deliveries and invoices.",
       "La schermata mostra il pannello della versione locale con ordini, consegne e fatture fittizi.",
     ),
-    stack: ["Node.js", "Express", "MongoDB", "Jest", "Supertest", "React"],
+    stack: ["Node.js", "Express", "MongoDB", "React"],
     image: "erp",
     alt: l(
       "Tableau de bord Designet ERP avec des données fictives de ventes, de livraisons et de stock",
@@ -279,14 +267,6 @@ export const projects: Project[] = [
       {
         label: copy.frontend,
         url: "https://github.com/Arfaoumo/ERP_Frontend/tree/demo-locale",
-      },
-      {
-        label: l(
-          "Tests d’intégration",
-          "Integration tests",
-          "Test di integrazione",
-        ),
-        url: "https://github.com/Arfaoumo/ERP_Backend/blob/master/test/api.test.js",
       },
     ],
   },
@@ -378,16 +358,16 @@ export const projects: Project[] = [
       "Un negozio di biciclette e accessori realizzato in gruppo durante gli studi di informatica.",
     ),
     implementation: l(
-      "La première version utilise Laravel et PostgreSQL. La version Vue.js permet de parcourir les gammes, de filtrer les articles et d’ouvrir les fiches produit. La capture montre le catalogue local et ses articles d’exemple.",
-      "The first version uses Laravel and PostgreSQL. In the Vue.js version, visitors can browse ranges, filter items and open product pages. The screenshot shows the local catalogue with sample products.",
-      "La prima versione usa Laravel e PostgreSQL. Con Vue.js si possono esplorare le gamme, filtrare gli articoli e aprire le schede prodotto. La schermata mostra il catalogo locale con prodotti di esempio.",
+      "La boutique permet de filtrer les vélos et de consulter leurs fiches. L’espace commercial regroupe la création des modèles et des variantes, ainsi que la gestion des stocks.",
+      "Shoppers can filter bikes and open product pages. The sales dashboard groups the tools for creating models and variants and managing stock.",
+      "Chi visita il negozio può filtrare le biciclette e consultare le schede prodotto. Il pannello commerciale riunisce gli strumenti per creare modelli e varianti e gestire le scorte.",
     ),
     stack: ["Vue.js", "Laravel", "PHP", "PostgreSQL", "JavaScript"],
     image: "cube",
     alt: l(
-      "Catalogue CubeBike en Vue.js, avec les filtres et trois vélos de démonstration",
-      "CubeBike Vue.js catalogue showing filters and three sample bikes",
-      "Catalogo CubeBike in Vue.js con filtri e tre biciclette di esempio",
+      "Tableau de bord commercial de CubeBike en Vue.js",
+      "CubeBike sales dashboard in Vue.js",
+      "Pannello commerciale di CubeBike in Vue.js",
     ),
     links: [
       {

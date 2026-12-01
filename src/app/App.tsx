@@ -143,20 +143,12 @@ export default function App() {
       );
     }
   };
-  const finishWelcome = (goToWork = false) => {
+  const finishWelcome = () => {
     persist("portfolio-welcome", "seen");
     setWelcome(false);
-    if (goToWork) {
-      navigate("work");
-      requestAnimationFrame(() =>
-        document
-          .querySelector<HTMLElement>('.navigation a[href="#work"]')
-          ?.focus(),
-      );
-    }
   };
   const content = {
-    home: <Home lang={lang} navigate={navigate} />,
+    home: <Home lang={lang} />,
     profile: <Profile lang={lang} />,
     stack: <Stack lang={lang} />,
     work: <Work lang={lang} open={open} activeIndex={spatial.workIndex} />,
@@ -232,7 +224,7 @@ export default function App() {
       <main
         ref={spatial.viewport}
         className="viewport"
-        data-traveling={spatial.traveling}
+        data-traveling={spatial.route !== null}
         aria-label={copy.portfolio[lang]}
       >
         <div
@@ -254,7 +246,8 @@ export default function App() {
               style={{ left: positions[id].x, top: positions[id].y }}
               tabIndex={-1}
               aria-label={labels[id][lang]}
-              inert={spatial.nearest !== id}
+              hidden={spatial.route !== null && !spatial.route.includes(id)}
+              inert={spatial.nearest !== id || spatial.route !== null}
             >
               {content[id]}
             </section>

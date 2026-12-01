@@ -8,14 +8,10 @@ import {
   technologies,
   type Language,
   type Project,
-  type ZoneId,
 } from "../data/content";
 import { ProjectImage } from "../components/ProjectDetail";
 type Props = { lang: Language };
-export function Home({
-  lang,
-  navigate,
-}: Props & { navigate: (zone: ZoneId) => void }) {
+export function Home({ lang }: Props) {
   return (
     <div className="home-layout">
       <div className="home-color" aria-hidden="true" />
@@ -26,17 +22,10 @@ export function Home({
         </span>
       </h1>
       <p className="home-slogan">{copy.discipline[lang]}</p>
-      <p className="home-study">{copy.availability[lang]}</p>
-      <a
-        className="home-action"
-        href="#work"
-        onClick={(event) => {
-          event.preventDefault();
-          navigate("work");
-        }}
-      >
-        {copy.viewWork[lang]} <span aria-hidden="true">↗</span>
-      </a>
+      <p className="home-study">
+        {copy.study[lang]} <strong aria-hidden="true">|</strong>{" "}
+        {copy.availability[lang]}
+      </p>
     </div>
   );
 }
@@ -235,13 +224,11 @@ export function Work({
             )}
             {p.composition === "cube" && (
               <>
-                <h2>CubeBike</h2>
-                <ProjectImage project={p} lang={lang} />
-                <div className="cube-evolution">
-                  <strong>V1 → V2</strong>
-                  <p>PHP / SQL → Vue.js</p>
-                  <p>{copy.evolution[lang]}</p>
+                <div className="cube-heading">
+                  <h2>{p.title}</h2>
+                  <p>{p.summary[lang]}</p>
                 </div>
+                <ProjectImage project={p} lang={lang} />
               </>
             )}
             {p.composition === "software" && (

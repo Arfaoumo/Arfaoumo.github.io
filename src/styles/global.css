@@ -64,15 +64,11 @@
   font: clamp(38px, 7vw, 62px) / 0.96 var(--serif);
   text-wrap: balance;
 }
-.welcome-intro {
-  margin: 14px 0 20px;
-  font-size: 17px;
-  color: var(--muted);
-}
 .welcome-hints {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
+  margin-top: 20px;
 }
 .welcome-hint {
   display: flex;
@@ -99,8 +95,7 @@
   justify-content: flex-start;
   margin-top: 24px;
 }
-.welcome-actions button,
-.home-action {
+.welcome-actions button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -108,27 +103,18 @@
   padding: 6px 14px;
   font-weight: 600;
 }
-.welcome-primary,
-.home-action {
+.welcome-primary {
   background: var(--ink);
   color: var(--paper);
   border-radius: 4px;
 }
-.welcome-actions button:hover,
-.home-action:hover {
+.welcome-actions button:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.home-action {
-  align-self: flex-start;
-  margin: 12px 0 0 16cqw;
 }
 @media (max-width: 639px) {
   .welcome-hints {
     grid-template-columns: 1fr;
-  }
-  .home-action {
-    margin-left: 8cqw;
   }
 }
 * {
@@ -364,6 +350,9 @@ img {
   top: 0;
   left: 0;
   transform-origin: 0 0;
+}
+.viewport[data-traveling="true"] .world,
+.viewport[data-dragging="true"] .world {
   will-change: transform;
 }
 .zone {
@@ -695,12 +684,6 @@ img {
 .project:focus-visible {
   outline-offset: 4px;
 }
-.project img {
-  transition: transform 0.3s;
-}
-.project:hover img {
-  transform: translateY(-3px);
-}
 .project-designet {
   background: #ede7d9;
   color: #171714;
@@ -851,35 +834,25 @@ img {
 .project-cube {
   background: var(--yellow);
   color: #171714;
-  padding: 4cqh 4cqw 7cqh;
-  grid-template-columns: 1.5fr 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 4cqh 3cqw;
+  padding: 4cqh 4cqw 10cqh;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-content: center;
+  gap: 3cqw;
   align-items: center;
 }
 .project-cube h2 {
-  grid-column: 1/3;
   color: #244ec3;
-  font-size: min(10cqw, 17cqh);
+  font-size: min(9cqw, 17cqh);
+}
+.cube-heading p {
+  max-width: 24ch;
+  margin-top: 2cqh;
+  font-size: clamp(16px, min(2.4cqw, 5cqh), 27px);
 }
 .project-cube img {
   width: 100%;
-  max-height: 43cqh;
+  max-height: 65cqh;
   object-fit: contain;
-  transform: rotate(-2deg);
-}
-.cube-evolution strong {
-  font-size: 6cqw;
-  color: #244ec3;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-}
-.cube-evolution p {
-  font-size: 19px;
-  margin-top: 12px;
-}
-.cube-evolution p:last-child {
-  font: italic 30px var(--serif);
 }
 /* JOURNEY: four chronological color regions, no project index. */
 .journey-layout {
@@ -1257,21 +1230,6 @@ img {
   .iot-caption {
     grid-column: 1;
   }
-  .project-cube {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
-  }
-  .project-cube h2 {
-    grid-column: 1;
-  }
-  .cube-evolution {
-    display: flex;
-    gap: 25px;
-    align-items: center;
-  }
-  .cube-evolution p:last-child {
-    display: none;
-  }
 }
 @media (max-width: 639px) {
   .masthead {
@@ -1610,26 +1568,14 @@ img {
   }
   .project-cube {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
     padding: 5cqh 6cqw 10cqh;
     gap: 3cqh;
   }
   .project-cube h2 {
-    grid-column: 1;
-    font-size: 21cqw;
+    font-size: min(19cqw, 16cqh);
   }
   .project-cube img {
-    max-height: 32cqh;
-  }
-  .cube-evolution strong {
-    font-size: 16cqw;
-  }
-  .cube-evolution p {
-    font-size: 16px;
-    margin-top: 6px;
-  }
-  .cube-evolution p:last-child {
-    font-size: 24px;
+    max-height: 39cqh;
   }
   .journey-layout {
     padding: 0;
@@ -1855,15 +1801,6 @@ img {
   }
   .project-iot {
     gap: 2cqh;
-  }
-  .project-cube h2 {
-    font-size: 17cqw;
-  }
-  .cube-evolution strong {
-    font-size: 12cqw;
-  }
-  .cube-evolution p:last-child {
-    display: none;
   }
   .project-read {
     font-size: 12px;
@@ -2186,16 +2123,6 @@ img {
     font-size: 11px;
     margin-top: 5px;
   }
-  .cube-evolution strong {
-    font-size: 17cqh;
-  }
-  .cube-evolution p {
-    font-size: 12px;
-    margin-top: 4px;
-  }
-  .cube-evolution p:last-child {
-    display: none;
-  }
   .contact-layout {
     grid-template-columns: 1.1fr 1fr;
     gap: 4cqw;
@@ -2226,9 +2153,6 @@ img {
 .project-designet img,
 .detail-designet .detail-image {
   max-width: 874px;
-  transform: none;
-}
-.project-designet:hover img {
   transform: none;
 }
 .project-iot {
