@@ -298,9 +298,9 @@ export const projects: Project[] = [
     stack: ["C#", "ASP.NET Core", "Blazor", "Python", "PostgreSQL"],
     image: "bioma",
     alt: l(
-      "Écran du refuge de Bioma avec les cartes et la collection d’espèces",
-      "Bioma’s refuge screen with cards and its species collection",
-      "Schermata del rifugio di Bioma con le carte e la collezione di specie",
+      "Accueil de Bioma avec les cartes d’espèces et la forêt de sapins en 3D de nuit",
+      "Bioma’s home screen with species cards and its 3D pine forest at night",
+      "Schermata iniziale di Bioma con le carte delle specie e la foresta di abeti in 3D di notte",
     ),
     links: [
       {
@@ -365,9 +365,9 @@ export const projects: Project[] = [
     stack: ["Vue.js", "Laravel", "PHP", "PostgreSQL", "JavaScript"],
     image: "cube",
     alt: l(
-      "Tableau de bord commercial de CubeBike en Vue.js",
-      "CubeBike sales dashboard in Vue.js",
-      "Pannello commerciale di CubeBike in Vue.js",
+      "Page d’accueil de CubeBike en Vue.js avec la navigation et la bannière VTT",
+      "CubeBike’s Vue.js home page with navigation and the mountain biking banner",
+      "Pagina iniziale di CubeBike in Vue.js con navigazione e banner dedicato alla mountain bike",
     ),
     links: [
       {
